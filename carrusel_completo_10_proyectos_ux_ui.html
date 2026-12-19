@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrusel completo — 10 proyectos UX/UI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1E',
+        'light-on-primary-container': '#858387',
+        'light-secondary': '#5F5E5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E1E3',
+        'light-on-secondary-container': '#656465',
+        'light-tertiary': '#000000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#1D1B16',
+        'light-on-tertiary-container': '#88837C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F8',
+        'light-on-background': '#1C1B1C',
+        'light-surface': '#FDF8F8',
+        'light-surface-dim': '#DDD9D9',
+        'light-surface-bright': '#FDF8F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F2',
+        'light-surface-container': '#F1EDED',
+        'light-surface-container-high': '#EBE7E7',
+        'light-surface-container-highest': '#E5E2E1',
+        'light-on-surface': '#1C1B1C',
+        'light-surface-variant': '#E4E1E7',
+        'light-on-surface-variant': '#47464B',
+        'light-outline': '#77767B',
+        'light-outline-variant': '#C8C5CB',
+        'light-inverse-surface': '#313030',
+        'light-inverse-on-surface': '#F4F0EF',
+        'light-inverse-primary': '#C8C5CA',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C8C5CA',
+        'dark-on-primary': '#303033',
+        'dark-primary-container': '#18181B',
+        'dark-on-primary-container': '#828184',
+        'dark-secondary': '#C9C6C7',
+        'dark-on-secondary': '#313031',
+        'dark-secondary-container': '#474648',
+        'dark-on-secondary-container': '#B7B4B6',
+        'dark-tertiary': '#CBC6BD',
+        'dark-on-tertiary': '#33302A',
+        'dark-tertiary-container': '#1A1813',
+        'dark-on-tertiary-container': '#85817A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-dim': '#141313',
+        'dark-surface-bright': '#3A3939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2B2A2A',
+        'dark-surface-container-highest': '#353435',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#47464B',
+        'dark-on-surface-variant': '#C8C5CB',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#47464B',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#313030',
+        'dark-inverse-primary': '#5F5E61',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Red Hat Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['96px', { lineHeight: '92px', letterSpacing: '-2.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+  <section class="max-w-7xl mx-auto px-6 md:px-12 py-12 flex flex-col gap-10">
+    <div class="flex flex-col gap-3">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Vista completa del carrusel · 9 proyectos</span>
+      <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Proyectos destacados</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+
+      <!-- Proyecto 1: Zara Argentina -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdMBcGq754xo2XmgZ_yZD4PasPz1lxvnuqG3YX3usEwQe7etCzV7fP8G-9Cojw67-QWdZVuiXfQc3EvqlLOXaPvG-jwvipCE2IlcEGqYyJnYj6nRPOmm7vwkniQ1ezDkUG7z92Oe-fjoaR9sVl0PA_bkOCGCl7fYYIg0D2Gdc7iA21wqMjQHNukdjv5jPrMIZQEwsAcD8RLkiy_QmDcqVkpYiDP8s1H5m76iw0_Wsex_AmvOUMD42HhnGOfacPtQ" alt="Mockup editorial en MacBook Pro del rediseño web de Zara Argentina" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">01 · Diseño UX/UI Avanzado</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Zara Argentina</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Rediseño de la web de Zara en la experiencia de compra y arquitectura de información para simplificar la navegación por categorías y agilizar el proceso de checkout.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 2: Atempo -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGJFzdyENh07WBH0vJzwxJr11lmTq4zUfhvNAha-dJ5wbJXibr8T_sMH_HQXbm_fp23vKa-A_FKZnOjAQ3xOwvNaMD7NgdLaKq7wjyK894daR9zLvwUbfh_1DfbQw5XtzhFW0PUBlpk5DLBLW7rIH0kYACqLna6lShkfOOQyvIokg-d_Ylf18nbHCor2r1By154HwvYudSIIUOeSZa2aW4KQt4B9hXuuktGbku9jKQJP0L3pxjWb5CkulQBI6-" alt="Mockup de aplicación móvil Atempo para organización y priorización de tareas" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">02 · Diseño UX/UI Inicial</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Atempo</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            App de organización y priorización de tareas concebida desde cero con foco en claridad visual, prototipado ágil y experiencia de usuario.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 3: Koktel -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEUub1LIXvmBrUlCVPcvpzHtnXgbTo0s4zLlRlYfJdPRkLHNFlVZy4T46ZZKGK9k7PKlIc4M2WbbIQdnqPDHiFryTN-ovkseWUVGd6LXRwWUEz5zZ7ET-6h_uap0iWOUddUhV9yq98Cc8LbPsYPJ-oXr2wcnsBWFBgSinF-xvFI6Soa9hR_vcFrHhfoMBmnuZgVcmCTAcTFGO5Ziqshzj2y5IJfLU521Nb1MAaUXnwncf6tGdQzOi650w" alt="Mockup de aplicación móvil Koktel (Cócteles) enfocada en UX Writing" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">03 · Ux Writing</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Koktel</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            App especializada en coctelería que centraliza recetas, ingredientes y métodos de preparación. Facilitando su búsqueda, exploración y valoración.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 4: UX Research — Mercado Libre -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcvdkPx9cAEz-8xwWVR8JofvVyZrFGgKSV8HPjUVTB2JBpcXwdrJt5GGTQbdIQAY74xgS5GQtSKXPVGW_KRq1N5yX5E62a67iRqjdo5tlBabxOt5GgsVML8Xfudl4IUTiI8CR_5zqAUAngFnDU-zBD8_Ep5hcknpgN-uoz3pZzq9NfKAkH55b5IxYYX7mG-z_Alb-HSdI4bCayQdZio4MXaRgy43uwOZeRjjsH5TVE-dBgprHVSHd7lQfg" alt="Mockup de aplicación móvil Mercado Libre con investigación UX Research sobre búsqueda y comparación de productos" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">04 · UX Research</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Mercado Libre</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Investigación y rediseño de la experiencia de búsqueda y compra en Mercado Libre. Mediante entrevistas y encuestas se identificaron dificultades de navegación y selección de productos, proponiendo filtros rápidos, recomendaciones personalizadas y un comparador inteligente.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 5: Fundamentos del Diseño Gráfico — Identidad de marca -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAP4zkFdaqen9uCrN83OEy-9Y5t1zoZWPHSkbzCci1fwWhZ7oghpHPFJdJ8M32FrV7-faLfvvDK3w3_HDv6HMgnV4Ts4g2EhGjxFwkMwQDkX04ySu55ou98CsgeZeywEETBwZI4AvnE3OOsk3uZdSIRM3sQGlGw9sBhuFw0NI6ScOo2zCv2AK8Hmyt2s-euL8owjqP3YtjJFD5sRXIXXy9so8BtqEzGUkorYvskx6GQfoV1J7CwHl7v_gx2563uwH_JJSZW4n0" alt="Mockup editorial de identidad visual para Voragine en gorra, taza, bolsa kraft, etiqueta y cuaderno" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">05 · Fundamentos del Diseño Gráfico</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Identidad de marca</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Desarrollo de identidad visual para un emprendimiento, incluyendo briefing creativo, protopersona, logotipo, selección tipográfica, paleta cromática y moodboard. Aplicación de la identidad en mockups y sistema de anuncios publicitarios.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 6: UX Writing -->
+      
+
+      <!-- Proyecto 7: Customer Experience — Experiencia del cliente -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkknN4N1LkQgeru14aGTHukNRrHgVqubAMHFYjT3z_jsIQjrEYMJRKzXy8AnbZ5NNoINmZVgDS7gxcF2Xlq2_wOpOZeledJAqV7VHZvBE0uu4b_uFIpCq_XFB-hQHhyPdQgSRaOowgWUHRTH7ODACMrHMRD3O4h8ZzAh_uSdhVnxAC4E1w7lj7D0ijZjgii920WD34Sr-eQZ9DtBFck5o9dC3eodufmTWemQc5W48yk769c_cXk2c" alt="Mockup editorial en MacBook Pro de dashboard CRM y análisis de Customer Experience" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">06 · Customer Experience</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Experiencia del cliente</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Análisis de la experiencia del cliente y sus puntos de contacto con una marca. Estudio del recorrido del usuario, identificación de necesidades y oportunidades de mejora para optimizar la satisfacción, la comunicación y la relación con el cliente.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 8: Photoshop e Illustrator — Moda circular -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbLb155jvZGgMZmKgNez3pS1L-kwNaXDbZdAzwmHjPrduG8fvAu4Mw97fqzt4ztHDwdvKeiqY2Yfe3ns_0HnMVT_Ht1Rsx9GIssZUF6UI-K9KdJuKDm5PzUaFz3YerXS7cDKjYzmbCRAiji0TcB3GTTruhgQLk8TjPNee2VkX-9GkMB1SGLMZXWQje8iZrKxGDzhwIA3S4h8kwOPq5dU9eyeigp8PpShBbh0ueK_jCC4FPgGwxHy-ubAodlKdHsIM" alt="Mockup editorial en iPad y iPhone de piezas publicitarias de moda circular Estiliza" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">08 · Photoshop e Illustrator</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Moda circular</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Desarrollo de identidad visual para una marca de moda circular, trabajando en la creación del logotipo, moodboard, mockups y piezas publicitarias. Aplicación de herramientas de diseño gráfico para construir una comunicación visual coherente con la identidad de la marca.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 9: Metodologías Ágiles — Scrum -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsQpG09W-L9DkWc8H29Q39Aj57U7RO5hHAufBIr6iS72vZswr63HwRgeBWxecFjIsuDCYKEGIgQc2Kh9rMjS_0dHg1AZV6ietWWSVkLDeflChpp0gFEVQCv9W0IvMf38ZFxD4C5QpNtwxCXlzGAQegbdB-k3FqDCEhvq3fehW2zpfJWNbFFrhg5MmmvtkdLirMPRUL_EwdavSLHsFTiYqBGWI--Y0xFbvXU_rjrpu7U3z2JRLXJuI7RSG95O8" alt="Mockup editorial en MacBook Pro de presentación de Metodologías Ágiles - Scrum" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">09 · Metodologías Ágiles</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Scrum</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p><p data-pm-slice="1 1 []">Planificación y desarrollo de un proyecto digital mediante metodologías ágiles. Se trabajó en la definición de objetivos, identificación de actores, roadmap MVP, historias de usuario y sprint backlog, integrando ideación, prototipado, testeo y evaluación incremental para validar soluciones y actualizar prioridades.</p><p></p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+      <!-- Proyecto 10: Prototipado UX/UI — Koktel -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group h-full flex flex-col justify-between gap-6 p-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+        <div class="flex flex-col gap-5">
+          <div class="w-full aspect-[4/3] rounded-md bg-light-surface-container overflow-hidden border border-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3NZ2HONS1OwLKZ0ABa7u7SMjdyBgOJn-gOvWwbdov3w5pebziqatbZwT6rA5oZceP_DwUgYmnM-vPwo-rxu0_LZ2vRs8YU4dQGYh8DYgjIH7akw7MY3WsstyLCkd4N4Hk8NVWQXSVn66Foe4oToNKsx28V6YRACQbpM7-oxzgD0Zk_4-KpmuwC-22ttUBWFjHtcezRAKSs-nTzJ5A46whHURv6lwPulbLDyvFm3AHADPMUtcJwGD8ap1P" alt="Mockup multipantalla de prototipado UX/UI para la app móvil Koktel" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">10 · Prototipado UX/UI</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Mejora de la app Koktel</h3>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Diseño y prototipado de una aplicación móvil de coctelería. Desarrollo de flujos de navegación, onboarding, inicio de sesión, exploración de cócteles y proceso de compra, creando una experiencia digital orientada a la interacción y facilidad de uso.
+          </p>
+        </div>
+        <footer class="pt-4 border-t border-light-surface-container">
+          <span class="inline-flex items-center gap-2 font-body text-label-lg text-light-primary">
+            <span data-design-text-token="label-lg">Ver proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </footer>
+      </article>
+
+    </div>
+  </section>
+
+
+</body></html>
